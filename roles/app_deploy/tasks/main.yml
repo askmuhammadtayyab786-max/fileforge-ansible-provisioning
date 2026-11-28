@@ -1,0 +1,31 @@
+---
+- name: Create application directory
+  file:
+    path: "{{ app_dir }}"
+    state: directory
+    owner: "{{ ansible_user }}"
+    mode: '0755'
+
+- name: Clone or update the FileForge app repo
+  git:
+    repo: "{{ app_repo }}"
+    dest: "{{ app_dir }}"
+    version: main
+    force: true
+
+- name: Deploy stack with Docker Compose
+  community.docker.docker_compose_v2:
+    project_src: "{{ app_dir }}"
+    state: present
+    pull: always
+
+- name: Check running containers
+  command: docker compose ps
+  args:
+    chdir: "{{ app_dir }}"
+  register: compose_status
+  changed_when: false
+
+- name: Show running containers
+  debug:
+    var: compose_status.stdout_lines
