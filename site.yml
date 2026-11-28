@@ -1,0 +1,10 @@
+---
+- name: Provision and configure the FileForge application server
+  hosts: app_servers
+  become: true
+
+  roles:
+    - common
+    - docker
+    - monitoring_agent
+    - app_deploy
