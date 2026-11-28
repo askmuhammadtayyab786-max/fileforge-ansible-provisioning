@@ -1,0 +1,16 @@
+---
+# Shared variables for all hosts in this inventory
+
+app_name: fileforge
+app_repo: "https://github.com/askmuhammadtayyab786-max/fileforge-jenkins-cicd.git"
+app_dir: "/opt/{{ app_name }}"
+
+allowed_tcp_ports:
+  - 22    # SSH
+  - 80    # HTTP (Nginx)
+  - 443   # HTTPS
+  - 9100  # node_exporter metrics
+
+monitoring:
+  node_exporter_version: "1.8.1"
+  node_exporter_port: 9100
